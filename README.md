@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 <p align="center" width="100%">
-    <img width="35%" src="./app/public/your-logo-here.jpeg">
+    <img width="35%" src="./app/public/kca-logo.png">
 </p>
 
 This repository provides a single-page web app for practicing Kyverno Certified Associate (KCA) exam questions. The app is built with Node.js and serves a quiz interface with multiple-choice questions.
