@@ -1,1 +1,446 @@
-[{}]
+[
+  {
+    "question": "Which Kyverno policy type is used to ensure that all Pods have resource requests and limits defined?",
+    "choices": ["Mutation", "Validation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Validation",
+    "explanation": "Validation policies are used to check if resources meet specific criteria, such as having resource requests and limits."
+  },
+  {
+    "question": "What does the `validationFailureAction: enforce` field do in a Kyverno policy?",
+    "choices": [
+      "Logs violations without blocking resources",
+      "Blocks the creation of non-compliant resources",
+      "Automatically modifies resources to meet policy requirements",
+      "Generates new resources based on pol resources based on policy rules",
+      "To mutate existing resources",
+      "To audit resource compliance"
+    ],
+    "correct": 1,
+    "section": "Policy Generation",
+    "explanation": "The `generate` rule is used to create new Kubernetes resources, such as NetworkPolicies or ResourceQuotas, based on policy definitions."
+  },
+  {
+    "question": "You want to ensure that all new Namespaces in your cluster have a default NetworkPolicy applied. Which Kyverno feature should you use?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 2,
+    "section": "Scenario-Based",
+    "explanation": "The `generate` rule allows you to create new resources, such as NetworkPolicies, automatically when a Namespace is created."
+  },
+  {
+    "question": "How do you restrict a Kyverno policy to only apply to resources in the `production` Namespace?",
+    "choices": [
+      "Use `match: namespace: production`",
+      "Use `match: resources: namespaces: production`",
+      "Use `match: any: resources: namespaces: - production`",
+      "Use `match: resources: namespaceSelector: matchLabels: env: production`"
+    ],
+    "correct": 2,
+    "section": "Policy Matching",
+    "explanation": "This syntax ensures the policy only applies to resources within the specified Namespace."
+  },
+  {
+    "question": "What is the purpose of the `mutate` rule in Kyverno?",
+    "choices": [
+      "To validate resources",
+      "To modify resources to meet policy requirements",
+      "To generate new resources",
+      "To audit resources"
+    ],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule allows Kyverno to automatically update resources to comply with policy rules."
+  },
+  {
+    "question": "What does the `validationFailureAction: audit` field do in a Kyverno policy?",
+    "choices": [
+      "Blocks non-compliant resources",
+      "Modifies non-compliant resources",
+      "Logs violations without blocking resources",
+      "Generates new resources"
+    ],
+    "correct": 2,
+    "section": "Audit Mode",
+    "explanation": "The `audit` action logs policy violations but does not prevent resource creation or modification."
+  },
+  {
+    "question": "How can you exclude a specific Namespace from a Kyverno policy?",
+    "choices": [
+      "Use `exclude: namespaces: [\"excluded-ns\"]`",
+      "Use `match: any: resources: namespaces: - excluded-ns`",
+      "Use `exclude: resources: namespaces: - excluded-ns`",
+      "Use `exclude: namespaceSelector: matchLabels: env: excluded`"
+    ],
+    "correct": 0,
+    "section": "Policy Exceptions",
+    "explanation": "The `exclude` field allows you to specify Namespaces or other resources that should not be subject to the policy."
+  },
+  {
+    "question": "Which of the following is a best practice for writing Kyverno policies?",
+    "choices": [
+      "Use broad `match` rules to cover all resources",
+      "Avoid using `exclude` rules to simplify policies",
+      "Use specific `match` and `exclude` rules to target only relevant resources",
+      "Always use `enforce` for all policies"
+    ],
+    "correct": 2,
+    "section": "Policy Best Practices",
+    "explanation": "Specific rules help avoid unintended policy enforcement and improve maintainability."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add labels to Pods that do not have them?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add or modify fields, such as labels, in resources."
+  },
+  {
+    "question": "What is the purpose of the `ClusterPolicy` resource in Kyverno?",
+    "choices": [
+      "To apply policies to a single Namespace",
+      "To apply policies cluster-wide",
+      "To generate new resources",
+      "To audit resources"
+    ],
+    "correct": 1,
+    "section": "Policy Scope",
+    "explanation": "A `ClusterPolicy` applies policies to all Namespaces in the cluster, while a `Policy` applies to a single Namespace."
+  },
+  {
+    "question": "Which Kyverno policy type is used to create ConfigMaps automatically when a Namespace is created?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 2,
+    "section": "Policy Generation",
+    "explanation": "The `generate` rule is used to create new resources, such as ConfigMaps, based on policy definitions."
+  },
+  {
+    "question": "What is the default behavior of Kyverno when a resource does not comply with a validation policy?",
+    "choices": [
+      "The resource is created, and a warning is logged",
+      "The resource is blocked from being created",
+      "The resource is automatically modified to comply",
+      "The resource is deleted"
+    ],
+    "correct": 0,
+    "section": "Policy Enforcement",
+    "explanation": "By default, Kyverno only blocks non-compliant resources when the policy is explicitly set to: `validationFailureAction: Enforce`"
+  },
+  {
+    "question": "Which Kyverno feature allows you to test policies without affecting live resources?",
+    "choices": ["Audit mode", "Dry-run mode", "Simulation mode", "Test mode"],
+    "correct": 0,
+    "section": "Policy Testing",
+    "explanation": "Audit mode allows you to test policies by logging violations without blocking or modifying resources."
+  },
+  {
+    "question": "What is the purpose of the `preconditions` field in a Kyverno policy?",
+    "choices": [
+      "To define conditions that must be met before a policy is applied",
+      "To specify the resources that the policy should match",
+      "To exclude certain resources from the policy",
+      "To define the actions to take when a policy is violated"
+    ],
+    "correct": 0,
+    "section": "Policy Preconditions",
+    "explanation": "The `preconditions` field allows you to define conditions that must be met before a policy is applied."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all containers in a Pod run as a non-root user?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce security best practices, such as running containers as non-root users."
+  },
+  {
+    "question": "What is the purpose of the `context` field in a Kyverno policy?",
+    "choices": [
+      "To define the scope of the policy",
+      "To provide additional data for policy evaluation",
+      "To specify the resources that the policy should match",
+      "To exclude certain resources from the policy"
+    ],
+    "correct": 1,
+    "section": "Policy Context",
+    "explanation": "The `context` field allows you to provide additional data for policy evaluation, such as variables or external data."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add sidecar containers to Pods?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add sidecar containers to Pods based on policy definitions."
+  },
+  {
+    "question": "What is the purpose of the `variables` field in a Kyverno policy?",
+    "choices": [
+      "To define the scope of the policy",
+      "To provide reusable values for policy evaluation",
+      "To specify the resources that the policy should match",
+      "To exclude certain resources from the policy"
+    ],
+    "correct": 1,
+    "section": "Policy Variables",
+    "explanation": "The `variables` field allows you to define reusable values for policy evaluation."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all Ingress resources have a specific annotation?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce the presence of specific annotations on resources."
+  },
+  {
+    "question": "What is the purpose of the `generateExisting` field in a Kyverno policy?",
+    "choices": [
+      "To generate new resources",
+      "To update existing resources",
+      "To validate existing resources",
+      "To exclude existing resources from the policy"
+    ],
+    "correct": 1,
+    "section": "Policy Generation",
+    "explanation": "The `generateExisting` field allows you to update existing resources based on policy definitions."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add environment variables to containers?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add environment variables to containers based on policy definitions."
+  },
+  {
+    "question": "What is the purpose of the `background` field in a Kyverno policy?",
+    "choices": [
+      "To apply the policy to new resources only",
+      "To apply the policy to existing resources",
+      "To exclude certain resources from the policy",
+      "To define the scope of the policy"
+    ],
+    "correct": 1,
+    "section": "Policy Background",
+    "explanation": "The `background` field allows you to apply the policy to existing resources."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all Services have a specific label?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce the presence of specific labels on resources."
+  },
+  {
+    "question": "What is the purpose of the `failurePolicy` field in a Kyverno policy?",
+    "choices": [
+      "To define the actions to take when a policy is violated",
+      "To specify the resources that the policy should match",
+      "To exclude certain resources from the policy",
+      "To define the behavior when the policy engine fails"
+    ],
+    "correct": 3,
+    "section": "Policy Failure",
+    "explanation": "The `failurePolicy` field defines the behavior when the policy engine fails, such as allowing or failing resources."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add volume mounts to containers?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add volume mounts to containers based on policy definitions."
+  },
+  {
+    "question": "What is the purpose of the `schema` field in a Kyverno policy?",
+    "choices": [
+      "To define the scope of the policy",
+      "To validate the structure of resources",
+      "To specify the resources that the policy should match",
+      "To exclude certain resources from the policy"
+    ],
+    "correct": 1,
+    "section": "Policy Schema",
+    "explanation": "The `schema` field allows you to validate the structure of resources against a schema."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all Deployments have a specific replica count?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce specific replica counts for Deployments."
+  },
+  {
+    "question": "What does setting `useServerSideApply: true` in a Kyverno generate rule do?",
+    "choices": [
+      "Uses server-side apply so Kyverno owns managed fields on generated resources",
+      "Forces client-side apply with strategic merge",
+      "Disables generation during background scans",
+      "Increases the webhook timeout to 30 seconds"
+    ],
+    "correct": 0,
+    "section": "Policy Generation",
+    "explanation": "When enabled, Kyverno uses server-side apply for generate rules so field ownership is tracked by the API server."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add tolerations to Pods?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add tolerations to Pods based on policy definitions."
+  },
+  {
+    "question": "What is the purpose of the `clusterPolicy` field in Kyverno?",
+    "choices": [
+      "To apply policies to a single Namespace",
+      "To apply policies cluster-wide",
+      "To generate new resources",
+      "To audit resources"
+    ],
+    "correct": 1,
+    "section": "Policy Scope",
+    "explanation": "A `ClusterPolicy` applies policies to all Namespaces in the cluster."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all PersistentVolumeClaims have a specific storage class?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce the use of specific storage classes for PersistentVolumeClaims."
+  },
+  {
+    "question": "What is the purpose of the `mutateExisting` field in a Kyverno policy?",
+    "choices": [
+      "To generate new resources",
+      "To update existing resources",
+      "To validate existing resources",
+      "To exclude existing resources from the policy"
+    ],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutateExisting` field allows you to update existing resources based on policy definitions."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add security contexts to containers?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add security contexts to containers based on policy definitions."
+  },
+  {
+    "question": "What is the purpose of the `generate` rule in Kyverno?",
+    "choices": [
+      "To validate existing resources",
+      "To create new resources based on policy rules",
+      "To mutate existing resources",
+      "To audit resource compliance"
+    ],
+    "correct": 1,
+    "section": "Policy Generation",
+    "explanation": "The `generate` rule is used to create new Kubernetes resources based on policy definitions."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all Jobs have a specific backoff limit?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce specific backoff limits for Jobs."
+  },
+  {
+    "question": "What does `background: true` primarily enable in a Kyverno policy?",
+    "choices": [
+      "Controls only admission-time mutation",
+      "Scans existing resources and produces PolicyReports",
+      "Disables validation rules",
+      "Defines the enforce/audit behavior for failures"
+    ],
+    "correct": 1,
+    "section": "Policy Background",
+    "explanation": "Background mode scans existing resources and reports violations via PolicyReports."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add affinity rules to Pods?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add affinity rules to Pods based on policy definitions."
+  },
+  {
+    "question": "In Kyverno 1.13+, what should replace the top-level `failurePolicy` field?",
+    "choices": [
+      "`webhookConfiguration.failurePolicy`",
+      "`validate.failureAction`",
+      "`admission.failurePolicy`",
+      "`reports.failurePolicy`"
+    ],
+    "correct": 0,
+    "section": "Policy Failure",
+    "explanation": "The top-level `failurePolicy` is deprecated; use `webhookConfiguration.failurePolicy`."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all CronJobs have a specific concurrency policy?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce specific concurrency policies for CronJobs."
+  },
+  {
+    "question": "What is the status of `schemaValidation` in modern Kyverno versions (1.11+)?",
+    "choices": [
+      "It must be set to true for all policies",
+      "Deprecated and has no effect",
+      "Controls cluster resource OpenAPI schemas",
+      "Enables JSON Schema checks for `validate.pattern`"
+    ],
+    "correct": 1,
+    "section": "Policy Schema",
+    "explanation": "`schemaValidation` is deprecated and currently has no effect."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add node selectors to Pods?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add node selectors to Pods based on policy definitions."
+  },
+  {
+    "question": "Where should `generateExisting` be configured in Kyverno 1.13+?",
+    "choices": [
+      "Under the `generate` rule",
+      "At the top-level of the `spec`",
+      "Under the `mutate` rule",
+      "In the Admission Controller configuration"
+    ],
+    "correct": 0,
+    "section": "Policy Generation",
+    "explanation": "The top-level field is deprecated; set `generateExisting` on the generate rule itself."
+  },
+  {
+    "question": "Which Kyverno policy type is used to ensure that all StatefulSets have a specific pod management policy?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 0,
+    "section": "Policy Validation",
+    "explanation": "Validation policies can enforce specific pod management policies for StatefulSets."
+  },
+  {
+    "question": "Which expression language does Kyverno use with variables defined via `context`?",
+    "choices": ["JMESPath", "JSONPath", "CEL", "Rego"],
+    "correct": 0,
+    "section": "Policy Context",
+    "explanation": "Kyverno evaluates variables and conditions using JMESPath expressions."
+  },
+  {
+    "question": "Which Kyverno feature allows you to automatically add topology spread constraints to Pods?",
+    "choices": ["Validation", "Mutation", "Generation", "Audit"],
+    "correct": 1,
+    "section": "Policy Mutation",
+    "explanation": "The `mutate` rule can automatically add topology spread constraints to Pods based on policy definitions."
+  },
+  {
+    "question": "If a rule’s `preconditions` evaluate to false, what happens?",
+    "choices": [
+      "The rule is skipped and not applied",
+      "Admission is blocked with a failure",
+      "Mutation still applies but validation is skipped",
+      "The entire policy is disabled"
+    ],
+    "correct": 0,
+    "section": "Policy Preconditions",
+    "explanation": "Preconditions gate rule execution; when false, the rule is not evaluated."
+  }
+]
